@@ -3,8 +3,8 @@ Contributors: thebleedingdeacons
 Tags: messaging, whatsapp, cloud-api, members, notifications
 Requires at least: 6.1
 Tested up to: 7.1.1
-Stable tag: 2.1.4
-Build date: 2026/12/05 22:00:03
+Stable tag: 2.2.0
+Build date: 2026/12/05 23:26:03
 Requires PHP: 8.6
 License: MIT (Modified — No Resale)
 
