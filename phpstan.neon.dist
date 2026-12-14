@@ -39,7 +39,7 @@ parameters:
     scanDirectories:
         # The Rabbit library comes from vendor/. Unity supplies the
         # MemberRepository the service provider hands to MemberMessenger.
-        # Sentinel is optional at runtime — HasLogger degrades to error_log()
+        # Sentinel is optional at runtime — HasLogger drops its lines
         # without it — but its Sentinel_Log_Channel is referenced in type
         # positions. sentinel-logger.php is not PSR-4 compliant and composer
         # skips it when generating autoload rules, so scanDirectories (which

@@ -39,7 +39,7 @@ use Rabbit\Transport\Interfaces\TransportException;
  */
 final class WhatsAppMessageService extends AbstractMessageService
 {
-    use \Whatsapp\Logger\HasLogger;
+    use \Unity\Logger\HasLogger;
 
     /**
      * Log to the shared "whatsapp" channel rather than the default

@@ -26,7 +26,7 @@ use Whatsapp\Admin\SettingsPage;
  */
 class Plugin
 {
-    use \Whatsapp\Logger\HasLogger;
+    use \Unity\Logger\HasLogger;
 
     protected static function logChannel(): string
     {
