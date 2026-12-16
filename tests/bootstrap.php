@@ -10,11 +10,6 @@ declare(strict_types=1);
  * anything below that defines WordPress functions of its own must stay after
  * the Bootstrap::load() call, not before it.
  *
- * Not loaded here: the `sentinel` stub group. Whatsapp\Logger\HasLogger is
- * written to degrade to error_log() when wp_log() is absent, and that is the
- * branch these tests run; defining wp_log() would silently route logging
- * somewhere no test looks.
- *
  * The Rabbit library this driver builds on is a Composer dependency, so the
  * autoloader below supplies it. Beyond the stubs this loads only the WhatsApp
  * source under test.
@@ -27,6 +22,14 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 Bootstrap::load(['wordpress']);
 
+// What the code under test logs is kept in WpState::$logs, as [channel, level,
+// message, context], and emptied before each test.
+\Scribe\LoggerRegistry::bind(new \Scribe\CallbackProvider(
+    static function (string $channel, string $level, string $message, array $context): void {
+        \BleedingDeacons\WpMocks\WpState::$logs[] = [$channel, $level, $message, $context];
+    }
+));
+
 // Makes plugins_url()/plugin_dir_url() answer with WhatsApp's own path.
 WpState::$pluginSlug = 'whatsapp';
 
@@ -36,7 +39,6 @@ if (!defined('ABSPATH')) {
 
 // --- WhatsApp source under test ----------------------------------------
 $src = __DIR__ . '/../src';
-require_once $src . '/Logger/HasLogger.php';
 require_once $src . '/Messaging/WhatsAppPayloadBuilder.php';
 require_once $src . '/Messaging/WhatsAppResponseParser.php';
 require_once $src . '/Messaging/WhatsAppMessageService.php';

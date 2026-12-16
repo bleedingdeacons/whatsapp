@@ -129,8 +129,8 @@ add_action('unity/loaded', function ($container) {
          */
         do_action('whatsapp/loaded', \Whatsapp\Plugin::getContainer());
     } catch (\Exception $e) {
-        function_exists('wp_log')
-            ? wp_log('whatsapp')->error('WhatsApp Plugin Initialisation Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
+        class_exists(\Scribe\LoggerRegistry::class)
+            ? \Scribe\LoggerRegistry::channel('whatsapp')->error('WhatsApp Plugin Initialisation Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
             : error_log('WhatsApp Plugin Initialisation Error: ' . $e->getMessage());
 
         if (is_admin()) {
@@ -139,8 +139,8 @@ add_action('unity/loaded', function ($container) {
             });
         }
     } catch (\Throwable $e) {
-        function_exists('wp_log')
-            ? wp_log('whatsapp')->critical('WhatsApp Plugin Fatal Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
+        class_exists(\Scribe\LoggerRegistry::class)
+            ? \Scribe\LoggerRegistry::channel('whatsapp')->critical('WhatsApp Plugin Fatal Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
             : error_log('WhatsApp Plugin Fatal Error: ' . $e->getMessage());
     }
 }, 10);
