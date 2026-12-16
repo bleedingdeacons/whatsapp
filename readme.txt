@@ -5,7 +5,7 @@ Requires at least: 6.1
 Tested up to: 7.1.1
 Stable tag: 2.2.2
 Build date: 2026/12/16 02:55:41
-Requires PHP: 8.6
+Requires PHP: 8.5
 License: MIT (Modified — No Resale)
 
 Outbound messaging to Unity members over the WhatsApp Business Cloud API (Meta Graph API), built on the Rabbit library it bundles.
