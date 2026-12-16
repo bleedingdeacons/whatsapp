@@ -36,7 +36,7 @@ use Rabbit\Messaging\Models\Recipient;
  */
 final class SettingsPage
 {
-    use \Whatsapp\Logger\HasLogger;
+    use \Scribe\HasLogger;
 
     /** Log to the shared "whatsapp" channel so log lines name the plugin. */
     protected static function logChannel(): string
